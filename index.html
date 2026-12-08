@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student ID Card Generator</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 850px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+h2 {
+    color: #243b55;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+label {
+    font-weight: bold;
+    color: #333;
+}
+
+button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #243bdb;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #1727a8;
+}
+
+/* ID CARD DESIGN */
+
+.id-card {
+    width: 100%;
+    max-width: 320px;
+    margin: auto;
+    background: white;
+    border: 2px solid #243b55;
+    border-radius: 15px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 5px 20px #aaa;
+}
+
+.header {
+    background: linear-gradient(135deg, #141e30, #243bdb);
+    color: white;
+    padding: 20px 10px;
+}
+
+.header h3 {
+    font-size: 19px;
+}
+
+.header p {
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.photo {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #243bdb;
+    margin: 18px 0;
+}
+
+.details {
+    padding: 5px 20px 20px;
+    text-align: left;
+    line-height: 2;
+    font-size: 13px;
+}
+
+.details span {
+    font-weight: bold;
+    color: #243b55;
+}
+
+.footer {
+    background: #243b55;
+    color: white;
+    padding: 12px;
+    font-size: 12px;
+}
+
+@media(max-width: 650px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- FORM SECTION -->
+
+<div>
+<h2>Student Details</h2>
+
+<label>Student Name</label>
+<input type="text" id="name" placeholder="Enter student name">
+
+<label>College Name</label>
+<input type="text" id="college" placeholder="Enter college name">
+
+<label>Roll Number</label>
+<input type="text" id="roll" placeholder="Enter roll number">
+
+<label>Branch</label>
+<input type="text" id="branch" placeholder="Enter branch">
+
+<label>Email</label>
+<input type="email" id="email" placeholder="Enter email">
+
+<label>Upload Photo</label>
+<input type="file" id="photo" accept="image/*">
+
+<button onclick="generateCard()">Generate ID Card</button>
+<button onclick="window.print()">Print ID Card</button>
+
+</div>
+
+<!-- ID CARD SECTION -->
+
+<div>
+<h2>Generated ID Card</h2>
+
+<div class="id-card" id="idCard">
+
+<div class="header">
+<h3 id="cName">YOUR COLLEGE</h3>
+<p>STUDENT IDENTITY CARD</p>
+</div>
+
+<img class="photo"
+id="preview"
+src="https://placehold.co/105x105?text=Photo"
+alt="Student Photo">
+
+<h3 id="displayName">Student Name</h3>
+
+<div class="details">
+<p><span>Roll No:</span> <span id="displayRoll">0000</span></p>
+<p><span>Branch:</span> <span id="displayBranch">AIML</span></p>
+<p><span>Email:</span> <span id="displayEmail">student@email.com</span></p>
+</div>
+
+<div class="footer">
+VALID STUDENT ID CARD
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function generateCard() {
+
+    let name = document.getElementById("name").value;
+    let college = document.getElementById("college").value;
+    let roll = document.getElementById("roll").value;
+    let branch = document.getElementById("branch").value;
+    let email = document.getElementById("email").value;
+
+    if (!name || !college || !roll || !branch || !email) {
+        alert("Please fill all student details!");
+        return;
+    }
+
+    document.getElementById("displayName").innerText = name;
+    document.getElementById("cName").innerText = college;
+    document.getElementById("displayRoll").innerText = roll;
+    document.getElementById("displayBranch").innerText = branch;
+    document.getElementById("displayEmail").innerText = email;
+
+    let file = document.getElementById("photo").files[0];
+
+    if (file) {
+        document.getElementById("preview").src =
+            URL.createObjectURL(file);
+    }
+}
+
+</script>
+
+</body>
+</html>
